@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автоматизация торговли</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background: #004aad;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav { background: #003580; text-align: center; padding: 10px 0; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: white; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .form-box {
+      background: white; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); max-width: 500px;
+    }
+    .form-box input, .form-box textarea, .form-box button {
+      width: 100%; padding: 10px; margin: 10px 0; font-size: 16px;
+    }
+    .form-box button {
+      background: #004aad; color: white; border: none; cursor: pointer;
+    }
+    .form-box button:hover { background: #003580; }
+
+    footer { background: #004aad; color: white; text-align: center; padding: 20px; }
+
+    /* Кнопка "Ничего непонятно" */
+    #helpBtn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #ff5722; color: white; border: none;
+      border-radius: 50px; padding: 15px 20px; font-size: 16px;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    #helpBtn:hover { background: #e64a19; }
+
+    /* Чат */
+    #chatBox {
+      display: none; position: fixed; bottom: 80px; right: 20px;
+      width: 320px; height: 420px; background: white;
+      border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      overflow: hidden; flex-direction: column;
+      font-size: 14px;
+    }
+    #chatHeader {
+      background: #004aad; color: white; padding: 10px; font-weight: bold;
+      display: flex; align-items: center;
+    }
+    #chatHeader img {
+      width: 28px; height: 28px; margin-right: 8px;
+    }
+    #chatContent {
+      flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column;
+    }
+    #chatInput {
+      display: flex; border-top: 1px solid #ddd;
+    }
+    #chatInput input { flex: 1; border: none; padding: 10px; }
+    #chatInput button {
+      border: none; background: #004aad; color: white;
+      padding: 10px 15px; cursor: pointer;
+    }
+    #chatInput button:hover { background: #003580; }
+
+    /* Сообщения */
+    .botMsg, .userMsg {
+      display: flex; margin: 5px 0;
+    }
+    .botMsg img, .userMsg img {
+      width: 28px; height: 28px; margin-right: 8px;
+      border-radius: 50%;
+    }
+    .botBubble, .userBubble {
+      max-width: 200px; padding: 8px 12px; border-radius: 12px;
+    }
+    .botBubble {
+      background: #f0f0f0; color: #333;
+    }
+    .userBubble {
+      background: #d1eaff; margin-left: auto;
+    }
+
+    /* Анимация печати */
+    .typing {
+      display: flex; align-items: center;
+      background: #f0f0f0; border-radius: 12px;
+      padding: 6px 10px; width: fit-content;
+    }
+    .dot {
+      width: 6px; height: 6px; margin: 0 2px;
+      background: #666; border-radius: 50%;
+      animation: blink 1.4s infinite both;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink {
+      0% { opacity: 0.2; }
+      20% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Автоматизация торговли</h1>
+  <p>Интеграция маркировки и торгового оборудования в бизнес-процессы</p>
+</header>
+
+<nav>
+  <a href="#services">Услуги</a>
+  <a href="#about">О компании</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<div class="container">
+  <section id="services">
+    <h2>Наши услуги</h2>
+    <div class="services">
+      <div class="card"><h3>Автоматизация торговли</h3><p>Оптимизация продаж, складской учёт, аналитика.</p></div>
+      <div class="card"><h3>Системы маркировки</h3><p>Интеграция с «Честным Знаком» и соответствие закону.</p></div>
+      <div class="card"><h3>Торговое оборудование</h3><p>Кассы, сканеры штрих-кодов, терминалы и POS-системы.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>О компании</h2>
+    <p>Мы помогаем бизнесу работать быстрее, удобнее и законно. Наша команда внедряет решения для торговли, интегрирует системы маркировки и обеспечивает надежное оборудование.</p>
+  </section>
+
+  <section id="contacts">
+    <h2>Оставьте заявку</h2>
+    <div class="form-box">
+      <form>
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email" required>
+        <textarea rows="4" placeholder="Сообщение"></textarea>
+        <button type="submit">Заказать консультацию</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2025 Автоматизация торговли</p>
+</footer>
+
+<!-- Кнопка -->
+<button id="helpBtn">Ничего непонятно</button>
+
+<!-- Чат -->
+<div id="chatBox">
+  <div id="chatHeader">
+    <img src="https://img.icons8.com/emoji/48/robot-emoji.png" alt="🤖">
+    Торготрон-3000
+  </div>
+  <div id="chatContent"></div>
+  <div id="chatInput">
+    <input type="text" id="userMsg" placeholder="Задайте вопрос...">
+    <button onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+  const helpBtn = document.getElementById("helpBtn");
+  const chatBox = document.getElementById("chatBox");
+  const chatContent = document.getElementById("chatContent");
+  const userMsgInput = document.getElementById("userMsg");
+
+  helpBtn.onclick = () => {
+    chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
+    chatBox.style.flexDirection = "column";
+    if(chatContent.innerHTML === "") {
+      botReply("Здравствуйте! Я Торготрон-3000 🤖");
+      botReply("Я объясню, зачем нужна система «Честный Знак» и как работает маркировка товаров.");
+      botReply("Спросите, например: «Зачем нужна маркировка?»");
+    }
+  };
+
+  function addUserMsg(text) {
+    chatContent.innerHTML += `
+      <div class="userMsg">
+        <div class="userBubble">${text}</div>
+      </div>`;
+    chatContent.scrollTop = chatContent.scrollHeight;
+  }
+
+  function showTyping(callback) {
+    let typingDiv = document.createElement("div");
+    typingDiv.className = "botMsg";
+    typingDiv.innerHTML = `
+      <img src="https://img.icons8.com/emoji/48/robot-emoji.png">
+      <div class="typing">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>`;
+    chatContent.appendChild(typingDiv);
+    chatContent.scrollTop = chatContent.scrollHeight;
+
+    setTimeout(() => {
+      typingDiv.remove();
+      callback();
+    }, 1200);
+  }
+
+  function botReply(text) {
+    showTyping(() => {
+      chatContent.innerHTML += `
+        <div class="botMsg">
+          <img src="https://img.icons8.com/emoji/48/robot-emoji.png">
+          <div class="botBubble">${text}</div>
+        </div>`;
+      chatContent.scrollTop = chatContent.scrollHeight;
+    });
+  }
+
+  function sendMsg() {
+    let msg = userMsgInput.value.trim();
+    if(msg === "") return;
+    addUserMsg(msg);
+    userMsgInput.value = "";
+
+    if(msg.toLowerCase().includes("зачем")) {
+      botReply("Маркировка защищает покупателей от подделок и отслеживает движение товара. Подробнее: <a href='https://честныйзнак.рф' target='_blank'>честныйзнак.рф</a>");
+    } else if(msg.toLowerCase().includes("как работает")) {
+      botReply("Каждый товар получает уникальный код, который сканируется на всех этапах. Система фиксирует движение продукции. Подробнее: <a href='https://markirovka.ru' target='_blank'>markirovka.ru</a>");
+    } else {
+      botReply("Я пока не знаю ответа 🤔. Загляните на официальные сайты: <a href='https://честныйзнак.рф' target='_blank'>честныйзнак.рф</a> и <a href='https://markirovka.ru' target='_blank'>markirovka.ru</a>");
+    }
+  }
+
+  userMsgInput.addEventListener("keypress", function(e) {
+    if(e.key === "Enter") sendMsg();
+  });
+</script>
+
+</body>
+</html>
